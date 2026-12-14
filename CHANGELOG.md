@@ -40,6 +40,28 @@ CI and documentation-only maintenance is generally excluded from these notes.
   This change does not automatically restart the backend or restart the
   system PipeWire service.
 
+## v1.2.2
+
+### Fixed
+
+- **Reliable GUI exit controls:**
+  Corrected an issue where selecting a GUI exit option could leave the
+  interface running or unresponsive instead of closing properly.
+  Thanks to [ZeroAnarchy](https://github.com/ZeroAnarchy) for reporting
+  the issue and contributing the fix.
+
+- **Expanded dark mode support:**
+  Corrected dark mode handling in the About and Presets windows,
+  with verification on Cinnamon and KDE (thanks to ZeroAnarchy for
+  KDE testing). Under certain circumstances, native Wayland may still
+  fail to apply dark mode to the outer window decoration.
+
+### Changed
+
+- **Improved internal theme handling:**
+  Refined theme management throughout the GUI for more consistent
+  appearance.
+
 ## v1.2.1
 
 ### Fixed
