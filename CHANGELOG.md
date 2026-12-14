@@ -3,6 +3,43 @@
 This file summarizes the user-facing changes in each release. Internal build,
 CI and documentation-only maintenance is generally excluded from these notes.
 
+## v1.2.3
+
+### Fixed
+
+- **Prevent intermittent GUI crashes during backend discovery**
+  ([PR #58](https://github.com/username227/Viper4Linux-RE/pull/58)):
+  When the DSP control channel is unavailable, the GUI checks for the
+  running ViPER backend by reading Linux process information. A read
+  failure after successfully opening a process file could previously
+  raise an unhandled exception and terminate the GUI. Failed reads now
+  cause that process to be skipped safely, without interrupting the
+  search for a valid backend. Existing process-identification safeguards
+  are preserved. Regression coverage includes failures reading both
+  command-line and environment information.
+
+- **Prevent accidental changes to drop-down settings while scrolling**
+  ([PR #55](https://github.com/username227/Viper4Linux-RE/pull/55)):
+  Scrolling over an unfocused drop-down no longer changes its selected
+  value; the wheel event instead scrolls the surrounding form. This
+  protection applies throughout the GUI, including IRS and DDC selectors.
+  Deliberately focused drop-downs retain their normal wheel behavior,
+  and mouse clicks, keyboard navigation and popup selection continue to
+  work normally.
+
+### Changed
+
+- **More informative backend exit diagnostics**
+  ([PR #57](https://github.com/username227/Viper4Linux-RE/pull/57)):
+  The ViPER backend log now records the actual exit status or terminating
+  signal of the marked PipeWire filter-chain process, rather than relying
+  solely on a message indicating that its output stream closed. This
+  makes it easier to distinguish clean shutdowns from abnormal
+  terminations and investigate unexpected interruptions. The existing
+  timestamped, PID-tagged logging and retention settings are preserved.
+  This change does not automatically restart the backend or restart the
+  system PipeWire service.
+
 ## v1.2.1
 
 ### Fixed
